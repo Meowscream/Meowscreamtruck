@@ -1,0 +1,13 @@
+QUICK UPLOAD
+
+1. Extract this ZIP.
+2. Create a PUBLIC GitHub repository called: meows-cream-menu
+3. Upload BOTH files from the extracted folder:
+   - index.html
+   - README.md
+4. Click Commit changes.
+5. Go to Settings > Pages.
+6. Choose Deploy from a branch > main > /(root) > Save.
+7. Wait 1–3 minutes and copy the published link.
+
+IMPORTANT: Upload the files inside the folder, not the ZIP file.
