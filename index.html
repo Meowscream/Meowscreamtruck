@@ -488,6 +488,16 @@ nav.mainnav a.active{background:var(--purple-900);color:var(--white);}
 .mini-success{background:#E3FBF7;border:2px solid var(--mint-400);color:var(--mint-600);padding:16px;border-radius:14px;font-weight:700;font-size:14px;display:none;align-items:center;gap:10px;margin-top:14px;}
 .mini-success.show{display:flex;}
 
+
+/* ============ MARKETING VIDEOS ============ */
+.video-section{background:linear-gradient(135deg,var(--lavender-50),var(--cream-100));}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1080px;margin:0 auto;}
+.video-card{background:var(--white);border:2px solid var(--purple-200);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-soft);min-width:0;}
+.video-card h3{font-family:var(--font-display);font-size:21px;color:var(--purple-900);margin:14px 2px 6px;}
+.video-card p{font-size:14px;line-height:1.6;color:var(--ink-soft);margin:0 2px 10px;}
+.video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#17121d;border-radius:14px;}
+@media(max-width:760px){.video-grid{grid-template-columns:1fr;}}
+
 /* ============ FOOTER ============ */
 footer{background:var(--charcoal);color:#fff;padding:60px 0 26px;}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px;}
@@ -661,6 +671,36 @@ footer ul a:hover{color:#fff;}
         <p style="margin-top:10px;color:#F5E6F0;font-size:14.5px;max-width:420px;">Birthdays, corporate days, schools, festivals, weddings &amp; community events — we bring the whole truck.</p>
         <a href="#booking" data-nav="booking" class="btn btn-mint" style="margin-top:22px;">Start a Booking</a>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ MARKETING VIDEOS ============ -->
+<section id="videos" class="video-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">🎬 A little taste of the fun</span>
+      <h2>Watch Meow's Cream in Action</h2>
+      <p>Get to know our ice cream truck, explore our flavours, and enjoy a peek at the sweet moments we bring to the neighbourhood.</p>
+    </div>
+    <div class="video-grid">
+      <article class="video-card">
+        <video controls preload="metadata" playsinline aria-label="Meows Cream Truck promotional video">
+          <source src="Meows_Cream_Truck_Video_1_Promo.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+        <h3>Meet Meow's Cream Truck</h3>
+        <p>Take a look at our brand, our truck, and the sweet experience we bring to every stop.</p>
+      </article>
+      <article class="video-card">
+        <video controls preload="metadata" playsinline aria-label="Meows Cream Truck flavour choices video">
+          <source src="Meows_Cream_Truck_Video_2_Flavour_Choices.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+        <h3>Explore Our Flavour Choices</h3>
+        <p>Discover the delicious flavours and treats waiting for you at Meow's Cream Truck.</p>
+      </article>
     </div>
   </div>
 </section>
