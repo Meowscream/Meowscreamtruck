@@ -320,6 +320,8 @@ nav.mainnav a.active{background:var(--purple-900);color:var(--white);}
   content:"";position:absolute;inset:auto 12% 12px;height:18px;border-radius:50%;
   background:rgba(46,21,72,.11);filter:blur(9px);z-index:0;
 }
+.menu-item-media.image-fallback{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff0c7,#ffe0e7 55%,#eadfff);}
+.menu-item-media.image-fallback::before{content:attr(data-icon);font-size:76px;filter:drop-shadow(0 8px 8px rgba(80,40,20,.14));}
 .menu-item-media img{
   position:relative;z-index:1;width:100%;height:100%;object-fit:contain;
   padding:13px;transition:transform .28s ease;filter:drop-shadow(0 10px 12px rgba(46,21,72,.15));
@@ -1438,33 +1440,18 @@ MENU.forEach((cat, ci)=>{
   const grid = block.querySelector(".menu-grid");
 
   cat.items.forEach((item, ii)=>{
-    // Item-specific remote thumbnails. Each product gets a distinct search subject
-    // and stable lock value so cards no longer repeat the same few photos.
-    const photoTerms = (() => {
-      const n = item.name.toLowerCase();
-      if (n.includes("mango")) return "mango,icecream,dessert";
-      if (n.includes("strawberry")) return "strawberry,icecream,sundae";
-      if (n.includes("blueberry")) return "blueberry,icecream,dessert";
-      if (n.includes("chocolate") || n.includes("choco") || n.includes("cocoa")) return "chocolate,icecream,dessert";
-      if (n.includes("caramel") || n.includes("butterscotch")) return "caramel,icecream,dessert";
-      if (n.includes("peanut")) return "peanut,icecream,dessert";
-      if (n.includes("mint")) return "mint,chocolate,icecream";
-      if (n.includes("lemon") || n.includes("citrus")) return "lemon,citrus,sorbet";
-      if (n.includes("bubblegum")) return "pink,icecream,softserve";
-      if (n.includes("cherry")) return "cherry,icecream,dessert";
-      if (n.includes("banana")) return "banana,split,icecream";
-      if (n.includes("shake") || n.includes("remix")) return "milkshake,icecream,glass";
-      if (n.includes("cone") || n.includes("burst") || n.includes("swirl")) return "softserve,icecream,cone";
-      if (n.includes("sandwich") || n.includes("cookie")) return "icecream,cookie,sandwich";
-      if (n.includes("watermelon")) return "watermelon,sorbet,ice";
-      if (n.includes("pineapple")) return "pineapple,sorbet,tropical";
-      if (n.includes("grape")) return "grape,sorbet,slush";
-      return "icecream,sundae,dessert";
-    })();
-    const photoLock = (item.name.split("").reduce((a,c)=>a+c.charCodeAt(0),0) + ci*97 + ii*31) % 10000;
-    if (!item.image || !item.image.startsWith("data:")) {
-      item.image = `https://loremflickr.com/900/700/${photoTerms}?lock=${photoLock}`;
-    }
+    // Product-specific photo sources. If a third-party host blocks hotlinking,
+    // the card switches to a themed illustrated placeholder instead of a broken icon.
+    const n = item.name.toLowerCase();
+    const photo = n.includes("mango") ? "https://b.zmtcdn.com/data/dish_photos/dd4/1ac17aa66bd83394d42f6b00b1e7ddd4.jpeg" :
+      (n.includes("milkshake") || n.includes("shake")) ? "https://brandsitesplatform-res.cloudinary.com/image/fetch/w_800%2Cc_scale%2Cq_auto%3Aeco%2Cf_auto%2Cfl_lossy%2Cdpr_1.0%2Ce_sharpen%3A85/https%3A/assets.brandplatform.generalmills.com%2F-%2Fmedia%2Fproject%2Fgmi%2Fhaagendazs%2Fhaagendazs-master%2Fbsp%2Fhd%2Fproduct-images%2Fcreation%2Findia%2Fmilk-shakes.png%3Frev%3D29e0febda54c4c6b9ea24683bf6f4b80" :
+      (n.includes("banana")) ? "https://tb-static.uber.com/prod/image-proc/processed_images/722605c1b2292fb0234242ce447d6892/1651207c9cb2a7942b37b3f3e4a0b899.jpeg" :
+      (n.includes("strawberry")) ? "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_400/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/5/749764df-c67e-4fd0-b108-af5bd522377e_546299.jpg" :
+      (n.includes("chocolate") || n.includes("choco") || n.includes("cocoa")) ? "https://media-assets.swiggy.com/swiggy/image/upload/f_auto%2Cq_auto%2Cfl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2026/2/10/989abab4-4e92-4b09-9195-4340d3394010_1325441.jpg" :
+      (n.includes("sundae") || n.includes("kunafa") || n.includes("parfait") || n.includes("caramel")) ? "https://mir-s3-cdn-cf.behance.net/project_modules/fs/1f0cfd177922743.64dee05f74cb5.jpg" :
+      (n.includes("cone") || n.includes("burst") || n.includes("swirl") || n.includes("vanilla")) ? "https://media-assets.swiggy.com/swiggy/image/upload/f_auto%2Cq_auto%2Cfl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2026/2/10/989abab4-4e92-4b09-9195-4340d3394010_1325441.jpg" : "";
+    item.image = photo || item.image || "";
+    const photoIcon = n.includes("mango") ? "🥭" : n.includes("strawberry") ? "🍓" : n.includes("blueberry") ? "🫐" : n.includes("chocolate") || n.includes("choco") ? "🍫" : n.includes("banana") ? "🍌" : n.includes("lemon") || n.includes("citrus") ? "🍋" : n.includes("shake") ? "🥤" : n.includes("cookie") || n.includes("sandwich") ? "🍪" : "🍦";
     const id = cat.tag+"-"+ii;
     const sizes = cat.sizes || null;
     itemState[id] = {size: sizes ? sizes[0] : null, qty:1};
@@ -1473,7 +1460,7 @@ MENU.forEach((cat, ci)=>{
     const card = document.createElement("div");
     card.className = "item-card" + (item.image ? " has-image" : "");
     card.innerHTML = `
-      ${item.image ? `<div class="menu-item-media"><img src="${item.image}" alt="${item.name}" loading="lazy"></div>` : ""}
+      ${item.image ? `<div class="menu-item-media" data-icon="${photoIcon}"><img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')"></div>` : `<div class="menu-item-media image-fallback" data-icon="${photoIcon}"></div>`}
       <div class="item-top">
         <h4>${item.name}</h4>
         <div class="item-price">${sizes ? "from "+sizes[0].split(" ")[1] : "$"+price.toFixed(2)}</div>
