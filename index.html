@@ -529,6 +529,47 @@ footer ul a:hover{color:#fff;}
   section{padding:60px 0;}
   .page-hero{padding:120px 0 44px;}
 }
+
+
+/* ============ EVENTS PAGE ============ */
+.event-ticker{overflow:hidden;background:var(--purple-900);color:#fff;padding:13px 0;border-top:3px solid var(--pink-500);border-bottom:3px solid var(--mint-400);white-space:nowrap}
+.event-ticker-track{display:flex;width:max-content;gap:48px;animation:eventTicker 32s linear infinite;font-family:var(--font-display);font-weight:700;letter-spacing:.03em}
+.event-ticker-track span{padding-right:20px}
+@keyframes eventTicker{to{transform:translateX(-50%)}}
+.events-live-section{background:var(--lavender-50)}
+.events-live-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:stretch}
+.event-map-card,.current-event-card,.past-event-card{background:#fff;border:3px solid var(--purple-200);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-soft)}
+.map-label{padding:15px 20px;display:flex;gap:10px;align-items:center;font-family:var(--font-display);color:var(--purple-900)}
+.map-label b{margin-left:auto;background:var(--gold-400);color:var(--purple-900);font-size:10px;padding:5px 9px;border-radius:20px}
+.event-map-card iframe{width:100%;height:360px;border:0;display:block}
+#meow-gta-map{width:100%;height:360px;z-index:1}
+.meow-map-pin{background:transparent;border:0}.meow-map-pin span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:#ec4899;border:3px solid #fff;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);box-shadow:0 3px 10px rgba(80,35,100,.35);font-size:17px}.meow-map-pin span{transform:none}
+.leaflet-popup-content-wrapper{border-radius:12px;font-family:var(--font-body)}
+.leaflet-popup-content b{color:#6d3c91}
+.map-pin-note{font-size:11px;color:var(--ink-soft);padding:8px 20px;background:#fff;
+.map-foot{padding:13px 20px;background:var(--cream-100);font-size:12px;font-weight:700;color:var(--ink-soft)}
+.live-dot{width:9px;height:9px;background:#2FD1BE;border-radius:50%;display:inline-block;box-shadow:0 0 0 4px rgba(47,209,190,.18)}
+.current-event-card{padding:28px;background:var(--purple-900);color:#fff}
+.current-event-card .eyebrow{color:var(--mint-400)}
+.current-event-card h3{font-size:27px;margin:14px 0}
+.event-status{display:flex;align-items:center;gap:9px;color:var(--mint-400);font-weight:700;font-size:13px;margin-bottom:22px}
+.event-detail{display:flex;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.15)}
+.event-detail b,.event-detail small{display:block}.event-detail small{color:#e3d8ef;margin-top:4px;line-height:1.4}
+.event-update{background:rgba(236,72,153,.18);border-radius:14px;padding:15px;margin:15px 0 22px;line-height:1.5}
+.past-events-section{background:var(--cream-100)}
+.past-event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.past-event-card{padding:25px}
+.event-emoji{font-size:38px;margin-bottom:12px}
+.event-tag{display:inline-block;background:var(--pink-300);color:var(--purple-900);font-size:10px;font-weight:800;text-transform:uppercase;padding:5px 9px;border-radius:30px}
+.past-event-card h3{color:var(--purple-900);font-size:22px;margin:13px 0}
+.past-event-card p{color:var(--ink-soft);line-height:1.55;margin-bottom:20px}
+.past-event-card small{font-weight:700;color:var(--pink-600)}
+.event-poster{margin-top:40px;background:#fff;border:3px solid var(--purple-200);border-radius:var(--radius-lg);padding:20px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;box-shadow:var(--shadow-soft)}
+.event-poster img{width:100%;max-height:480px;object-fit:contain;border-radius:16px}
+.event-poster h3{font-size:30px;color:var(--purple-900);margin:12px 0}
+.event-poster p{color:var(--ink-soft);line-height:1.6;margin-bottom:22px}
+@media(max-width:800px){.events-live-grid,.event-poster{grid-template-columns:1fr}.past-event-grid{grid-template-columns:1fr}.event-map-card iframe{height:280px}#meow-gta-map{height:280px}.current-event-card{padding:23px}}
+
 </style>
 <style>
   .social-buttons {
@@ -606,6 +647,7 @@ footer ul a:hover{color:#fff;}
       <a href="#menu" data-nav="menu">Menu</a>
       <a href="#booking" data-nav="booking">Booking</a>
       <a href="#gallery" data-nav="gallery">Gallery</a>
+      <a href="#events" data-nav="events">Events</a>
       <a href="#info" data-nav="info">Info</a>
       <a href="#blog" data-nav="blog">Blog</a>
       <a href="#contact" data-nav="contact">Contact</a>
@@ -865,6 +907,65 @@ footer ul a:hover{color:#fff;}
 </section>
 </div>
 
+<!-- ============ PAGE: EVENTS & LIVE TRUCK ============ -->
+<div id="page-events" class="page">
+<section class="page-hero event-hero">
+  <div class="wrap inner">
+    <div class="crumbs">🐾 Events & Truck Tracker</div>
+    <h1>Catch us out in the wild!</h1>
+    <p>Follow the truck, see what's happening at today's stop, and find your next sweet event.</p>
+  </div>
+</section>
+<div class="event-ticker" aria-label="Upcoming event highlights">
+  <div class="event-ticker-track">
+    <span>🐾 NEXT UP: Winter Paw-ty · Toronto</span><span>🍦 Community Scoop Day · Mississauga</span><span>🎉 Sweet Street Festival · Oakville</span><span>😻 Family Fun Pop-up · Brampton</span>
+    <span>🐾 NEXT UP: Winter Paw-ty · Toronto</span><span>🍦 Community Scoop Day · Mississauga</span><span>🎉 Sweet Street Festival · Oakville</span><span>😻 Family Fun Pop-up · Brampton</span>
+  </div>
+</div>
+<section class="events-live-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">📍 The cream crew is on the move</span>
+      <h2>Track Meow's Cream</h2>
+      <p>Live GPS will appear here once connected. This preview uses a sample GTA location and route.</p>
+    </div>
+    <div class="events-live-grid">
+      <div class="event-map-card">
+        <div class="map-label"><span class="live-dot"></span> Truck location <b>DEMO MAP</b></div>
+        <div id="meow-gta-map" role="application" aria-label="Interactive map showing eight sample Meow’s Cream Truck GTA stops"></div>
+        <div class="map-pin-note">Tap any pin to see a sample stop location. Pins are illustrative, not live GPS.</div>
+        <div class="map-foot">📌 8 sample stops across Toronto and nearby GTA communities · Not real-time GPS</div>
+      </div>
+      <aside class="current-event-card">
+        <span class="eyebrow">😻 Current stop · sample update</span>
+        <h3>Downtown Toronto Paw-ty</h3>
+        <p class="event-status"><span class="live-dot"></span> Serving now in this demo</p>
+        <div class="event-detail"><span>📍</span><div><b>Location</b><small>Nathan Phillips Square, Toronto</small></div></div>
+        <div class="event-detail"><span>🕒</span><div><b>Sample hours</b><small>12:00 PM – 4:00 PM</small></div></div>
+        <div class="event-detail"><span>🍦</span><div><b>Today's sweet special</b><small>Dream Cups + Rain-Paw sprinkles</small></div></div>
+        <p class="event-update">🐾 Crew update: The swirls are flowing, music is playing, and the treat line is moving!</p>
+        <a class="btn btn-pink" href="#booking" data-nav="booking">Book the Truck</a>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="past-events-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">🎉 Sweet memories</span>
+      <h2>Events we've rolled into</h2>
+      <p>Sample event cards for the website preview. Replace these with confirmed Meow's Cream events and photos before publishing.</p>
+    </div>
+    <div class="past-event-grid">
+      <article class="past-event-card"><div class="event-emoji">🎂</div><span class="event-tag">Sample showcase</span><h3>Little Paws Birthday Bash</h3><p>A colourful backyard birthday with soft-serve swirls, sprinkles, and smiles for the whole family.</p><small>Toronto · Private party</small></article>
+      <article class="past-event-card"><div class="event-emoji">🏢</div><span class="event-tag">Sample showcase</span><h3>Sweet Office Social</h3><p>A lunchtime treat stop bringing the cream truck experience to a team celebration.</p><small>Mississauga · Corporate event</small></article>
+      <article class="past-event-card"><div class="event-emoji">🎪</div><span class="event-tag">Sample showcase</span><h3>Summer Scoop Street Fest</h3><p>Music, community vibes, and a menu full of fun flavour combinations at a neighbourhood festival.</p><small>Oakville · Community festival</small></article>
+    </div>
+    <div class="event-poster"><img src="meowscream-event-poster.webp" alt="Meow's Cream Truck party event poster"><div><span class="eyebrow">🍦 Make your day a little sweeter</span><h3>Bring the cream truck to your next event</h3><p>Birthdays, school celebrations, company parties, festivals, and community days.</p><a class="btn btn-pink" href="#booking" data-nav="booking">Plan an Event 🐾</a></div></div>
+  </div>
+</section>
+</div>
+
 <!-- ============ PAGE: INFO / ABOUT ============ -->
 <div id="page-info" class="page">
 <section class="page-hero">
@@ -1013,7 +1114,8 @@ footer ul a:hover{color:#fff;}
         <li><a href="#home" data-nav="home">Home</a></li>
         <li><a href="#menu" data-nav="menu">Menu</a></li>
         <li><a href="#booking" data-nav="booking">Booking</a></li>
-        <li><a href="#gallery" data-nav="gallery">Gallery</a></li>
+        <li><a href="#gallery" data-nav="gallery">Gallery</a>
+      <a href="#events" data-nav="events">Events</a></li>
       </ul>
     </div>
     <div>
@@ -1256,7 +1358,7 @@ let selectedPickup = "Pickup from Truck";
 let galleryIndex = 0;
 
 /* ===================== NAV ===================== */
-const pages = ["home","menu","booking","gallery","info","blog","contact"];
+const pages = ["home","menu","booking","gallery","events","info","blog","contact"];
 function goTo(id, push=true){
   if(!pages.includes(id)) id = "home";
   pages.forEach(p=>{
@@ -1653,5 +1755,32 @@ function showToast(msg){
     transform: scale(1.1);
   }
 </style>
+
+<!-- Interactive GTA event-stop map (sample pins; not live GPS) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const mapNode=document.getElementById('meow-gta-map'); if(!mapNode || !window.L) return;
+  const map=L.map(mapNode,{scrollWheelZoom:false}).setView([43.7001,-79.4163],10);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(map);
+  const stops=[
+    ['Downtown Toronto · Nathan Phillips Square',43.6535,-79.3840,'Sample city-centre pop-up'],
+    ['North York · Mel Lastman Square',43.7679,-79.4120,'Sample neighbourhood stop'],
+    ['Etobicoke · Centennial Park',43.6565,-79.5900,'Sample west Toronto stop'],
+    ['Mississauga · Celebration Square',43.5890,-79.6441,'Sample community event'],
+    ['Brampton · Garden Square',43.6850,-79.7600,'Sample family event'],
+    ['Vaughan · Civic Centre',43.8563,-79.5085,'Sample festival stop'],
+    ['Markham · Downtown Markham',43.8500,-79.3370,'Sample north-east stop'],
+    ['Scarborough · Scarborough Town Centre',43.7764,-79.2570,'Sample east Toronto stop']
+  ];
+  stops[6][2]=-79.3370;
+  const pawPin=L.divIcon({className:'meow-map-pin',html:'<span>🐾</span>',iconSize:[38,38],iconAnchor:[19,34],popupAnchor:[0,-32]});
+  const pins=[]; stops.forEach(function(s,i){const m=L.marker([s[1],s[2]],{icon:pawPin}).addTo(map);m.bindPopup('<b>🐾 '+s[0]+'</b><br>'+s[3]+'<br><small>Sample visit pin · '+(i+1)+'</small>');pins.push(m);});
+  map.fitBounds(L.featureGroup(pins).getBounds().pad(0.12));
+  document.querySelectorAll('[data-nav]').forEach(function(el){el.addEventListener('click',function(){setTimeout(function(){map.invalidateSize();},350);});});
+});
+</script>
+
 </body>
 </html>
